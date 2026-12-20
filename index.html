@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>目指せ！大学いも</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #fff9ee;
+      --bg-dot: #f1dfb8;
+      --card-bg: #ffffff;
+      --chalkboard: #1f4d3a;
+      --chalkboard-dark: #153628;
+      --wood-frame: #b57b45;
+      --wood-shadow: #8a5628;
+      --imo-purple: #8c3f6b;
+      --imo-dark: #5c2544;
+      --gold-main: #f59e0b;
+      --gold-deep: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'M PLUS Rounded 1c', 'Fredoka', sans-serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--bg-dot) 2px, transparent 2px);
+      background-size: 22px 22px;
+      color: #4a2e2b;
+      overflow-x: hidden;
+      transition: background 0.6s ease, color 0.4s ease;
+    }
+
+    .font-num {
+      font-family: 'Fredoka', 'M PLUS Rounded 1c', sans-serif;
+    }
+
+    /* 背景テーマ（特別ステージ用） */
+    body.theme-kami {
+      background-color: #fffaf0;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(254, 240, 138, 0.55), transparent 60%),
+        radial-gradient(#f4d98c 1.8px, transparent 1.8px);
+      background-size: 100% 100%, 24px 24px;
+    }
+
+    body.theme-mugen {
+      background-color: #161130;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.28), transparent 55%),
+        radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      color: #f8fafc;
+    }
+
+    body.theme-singularity {
+      background-color: #090d1f;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192, 132, 252, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 50% 25%, rgba(6, 182, 212, 0.25), transparent 60%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+      color: #ecfeff;
+    }
+
+    body.theme-sennin {
+      background-color: #eef7f1;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.18), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.14), transparent 45%),
+        radial-gradient(#b7dec8 1.8px, transparent 1.8px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    /* 押し心地のある立体ボタン */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #9a4706, 0 8px 18px rgba(217, 119, 6, 0.3);
+    }
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 2px 0 #9a4706, 0 3px 8px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #6b3252;
+      border: 2px solid #e7c8b5;
+      box-shadow: 0 4px 0 #d9b29a, 0 4px 10px rgba(92, 37, 68, 0.08);
+    }
+    .btn-secondary:active:not(:disabled) {
+      box-shadow: 0 1px 0 #d9b29a;
+    }
+
+    /* 黒板UI */
+    .chalkboard {
+      background: linear-gradient(160deg, #255a44 0%, #1a4231 100%);
+      border: 6px solid var(--wood-frame);
+      box-shadow:
+        inset 0 0 24px rgba(0, 0, 0, 0.32),
+        0 6px 0 var(--wood-shadow),
+        0 12px 24px rgba(74, 46, 43, 0.18);
+      position: relative;
+    }
+    .chalkboard::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    /* 4択ボタン */
+    .choice-btn {
+      background: #ffffff;
+      color: #432825;
+      border: 2.5px solid #e9d5c0;
+      box-shadow: 0 4px 0 #d5b99e, 0 4px 10px rgba(74, 46, 43, 0.08);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #d5b99e;
+    }
+    .choice-btn.is-correct {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+      box-shadow: 0 4px 0 #059669 !important;
+    }
+    .choice-btn.is-wrong {
+      background: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #991b1b !important;
+      box-shadow: 0 4px 0 #dc2626 !important;
+    }
+    .choice-btn.is-dim {
+      opacity: 0.55;
+    }
+
+    /* 13分割 進化ドットゲージ */
+    .evo-dot {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(140, 63, 107, 0.16);
+      transition: all 0.25s ease;
+    }
+    body.theme-mugen .evo-dot,
+    body.theme-singularity .evo-dot {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .evo-dot.filled {
+      background: linear-gradient(90deg, #b45386, #8c3f6b);
+      box-shadow: 0 0 6px rgba(140, 63, 107, 0.35);
+    }
+    .evo-dot.daigaku-mark {
+      background: rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.45);
+    }
+    .evo-dot.daigaku-mark.filled {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+    }
+    .evo-dot.current {
+      transform: scaleY(1.35);
+    }
+
+    /* 汎用ポップ・揺れ・フラッシュ */
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.36s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+
+    @keyframes evoJump {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-18px) scale(1.12); }
+      65% { transform: translateY(0) scale(0.95); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .animate-evo-jump {
+      animation: evoJump 0.52s ease;
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeWrong 0.38s ease;
+    }
+
+    @keyframes bannerSlide {
+      0% { transform: translate(-50%, -26px) scale(0.9); opacity: 0; }
+      15% { transform: translate(-50%, 0) scale(1.03); opacity: 1; }
+      22% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      84% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -18px) scale(0.96); opacity: 0; }
+    }
+    .celebration-banner {
+      animation: bannerSlide 2.6s ease forwards;
+    }
+
+    @keyframes toastDrop {
+      0% { transform: translate(-50%, -24px); opacity: 0; }
+      14% { transform: translate(-50%, 0); opacity: 1; }
+      84% { transform: translate(-50%, 0); opacity: 1; }
+      100% { transform: translate(-50%, -16px); opacity: 0; }
+    }
+    .rare-toast {
+      animation: toastDrop 2.8s ease forwards;
+    }
+
+    @keyframes screenFlash {
+      0% { opacity: 0; }
+      20% { opacity: 0.72; }
+      100% { opacity: 0; }
+    }
+    .animate-flash {
+      animation: screenFlash 0.75s ease-out forwards;
+    }
+
+    /* 図鑑シルエット */
+    .silhouette-svg svg {
+      filter: brightness(0) opacity(0.24) drop-shadow(0 2px 2px rgba(0,0,0,0.08));
+    }
+
+    /* 特別カード枠 */
+    .card-special-kami {
+      border-color: #f59e0b !important;
+      background: linear-gradient(180deg, #fffdf4 0%, #fef3c7 100%) !important;
+    }
+    .card-special-mugen {
+      border-color: #a855f7 !important;
+      background: linear-gradient(135deg, #faf5ff 0%, #eff6ff 50%, #fdf2f8 100%) !important;
+    }
+    .card-special-singularity {
+      border-color: #06b6d4 !important;
+      background: linear-gradient(135deg, #ecfeff 0%, #f5f3ff 100%) !important;
+    }
+    .card-special-sennin {
+      border-color: #10b981 !important;
+      background: linear-gradient(180deg, #f0fdf4 0%, #fefce8 100%) !important;
+    }
+
+    /* ==========================================
+       特別4体限定 SVGアニメーション
+       （神いも・無限いも・シンギュラリティ・いも仙人）
+       ========================================== */
+
+    /* 1. 神いも */
+    @keyframes kamiFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes kamiRaysSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes kamiWingLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-7deg); }
+    }
+    @keyframes kamiWingRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes kamiHaloPulse {
+      0%, 100% { opacity: 0.82; filter: drop-shadow(0 0 2px #fde047); }
+      50% { opacity: 1; filter: drop-shadow(0 0 6px #facc15); }
+    }
+    .anim-kami-float { animation: kamiFloat 3.2s ease-in-out infinite; transform-origin: 80px 88px; }
+    .anim-kami-rays { animation: kamiRaysSpin 26s linear infinite; transform-origin: 80px 84px; }
+    .anim-kami-wing-l { animation: kamiWingLeft 2.4s ease-in-out infinite; transform-origin: 54px 82px; }
+    .anim-kami-wing-r { animation: kamiWingRight 2.4s ease-in-out infinite; transform-origin: 106px 82px; }
+    .anim-kami-halo { animation: kamiHaloPulse 2.2s ease-in-out infinite; }
+
+    /* 2. 無限いも */
+    @keyframes infFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes infMandalaSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes infMandalaRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes infSymbolPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px #c084fc); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 8px #38bdf8); }
+    }
+    @keyframes infStarTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .anim-inf-float { animation: infFloat 3.4s ease-in-out infinite; transform-origin: 80px 90px; }
+    .anim-inf-mandala { animation: infMandalaSpin 20s linear infinite; transform-origin: 80px 88px; }
+    .anim-inf-mandala-rev { animation: infMandalaRev 14s linear infinite; transform-origin: 80px 88px; }
+    .anim-inf-symbol { animation: infSymbolPulse 2.4s ease-in-out infinite; transform-origin: 80px 26px; }
+    .anim-inf-star { animation: infStarTwinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    /* 3. シンギュラリティいも */
+    @keyframes singFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes singOrbit1 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes singOrbit2 {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes singGlitch {
+      0%, 86%, 100% { transform: translate(0, 0); opacity: 1; }
+      88% { transform: translate(-2.5px, 1px); opacity: 0.88; }
+      90% { transform: translate(2.5px, -1px); opacity: 0.94; }
+      92% { transform: translate(-1.5px, 0); opacity: 1; }
+    }
+    @keyframes singPulse {
+      0%, 100% { opacity: 0.65; filter: drop-shadow(0 0 3px #22d3ee); }
+      50% { opacity: 1; filter: drop-shadow(0 0 9px #e879f9); }
+    }
+    @keyframes singCoreSpin {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.16) rotate(45deg); }
+    }
+    .anim-sing-float { animation: singFloat 2.8s ease-in-out infinite; transform-origin: 80px 90px; }
+    .anim-sing-ring1 { animation: singOrbit1 9s linear infinite; transform-origin: 80px 90px; }
+    .anim-sing-ring2 { animation: singOrbit2 13s linear infinite; transform-origin: 80px 90px; }
+    .anim-sing-glitch { animation: singGlitch 3.8s steps(1) infinite; }
+    .anim-sing-pulse { animation: singPulse 2.0s ease-in-out infinite; }
+    .anim-sing-core { animation: singCoreSpin 3.0s ease-in-out infinite; transform-origin: 80px 23px; }
+
+    /* 4. いも仙人 */
+    @keyframes senninFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes senninEnso {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes senninOrbPulse {
+      0%, 100% { opacity: 0.78; filter: drop-shadow(0 0 3px #34d399); }
+      50% { opacity: 1; filter: drop-shadow(0 0 9px #6ee7b7); }
+    }
+    @keyframes senninSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @keyframes senninWisp {
+      0%, 100% { transform: translateY(0px) scale(0.9); opacity: 0.6; }
+      50% { transform: translateY(-7px) scale(1.15); opacity: 1; }
+    }
+    .anim-sennin-float { animation: senninFloat 3.8s ease-in-out infinite; transform-origin: 80px 90px; }
+    .anim-sennin-enso { animation: senninEnso 30s linear infinite; transform-origin: 80px 80px; }
+    .anim-sennin-orb { animation: senninOrbPulse 2.6s ease-in-out infinite; }
+    .anim-sennin-sway { animation: senninSway 3.2s ease-in-out infinite; transform-origin: 80px 86px; }
+    .anim-sennin-wisp { animation: senninWisp 2.8s ease-in-out infinite; }
+
+    /* 紙吹雪キャンバス */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* スクロールバー控えめ */
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(140, 63, 107, 0.25);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-[100dvh] p-3">
+  <!-- 演出用キャンバス＆フラッシュ＆通知レイヤー -->
+  <canvas id="confetti-canvas"></canvas>
+  <div id="flash-overlay" class="fixed inset-0 pointer-events-none z-50 opacity-0"></div>
+  <div id="banner-layer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-[92%] max-w-md"></div>
+  <div id="toast-layer" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-[90%] max-w-sm"></div>
+
+  <!-- メインコンテナ -->
+  <main id="app-shell" class="w-full max-w-md mx-auto relative z-10">
+
+    <!-- ==================== 1. タイトル画面 ==================== -->
+    <section id="screen-title" class="bg-white/95 backdrop-blur rounded-[28px] shadow-xl border-2 border-[#f2dcc4] p-6 text-center relative">
+      <!-- 右上：音声ON/OFF & 図鑑 -->
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <button id="btn-sound-toggle" type="button" class="btn-3d btn-secondary rounded-full px-3.5 py-2 text-xs font-extrabold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5" aria-label="音声切替">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">音ON</span>
+        </button>
+        <button id="btn-open-dex-title" type="button" class="btn-3d btn-secondary rounded-full px-4 py-2 text-sm font-extrabold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5">
+          <span>📖</span>
+          <span>いも図鑑</span>
+          <span id="title-dex-count" class="font-num text-xs bg-[#f7e7ef] text-[#8c3f6b] px-2 py-0.5 rounded-full">0/25</span>
+        </button>
+      </div>
+
+      <!-- タイトルロゴ -->
+      <div class="mt-2 mb-3">
+        <div class="inline-block px-3 py-1 rounded-full bg-[#fef3c7] text-[#b45309] text-xs font-extrabold tracking-wider mb-2 border border-[#fde68a]">
+          1問10秒 4択クイズ進化ゲーム
+        </div>
+        <h1 class="text-[32px] leading-tight font-black tracking-tight text-[#5c2544]">
+          目指せ！<span class="text-[#d97706]">大学いも</span>
+        </h1>
+      </div>
+
+      <!-- タイトルキャラ表示 -->
+      <div id="title-mascot" class="w-44 h-44 mx-auto my-2 flex items-center justify-center"></div>
+
+      <!-- 記録ミニバー -->
+      <div class="grid grid-cols-2 gap-2.5 my-4">
+        <div class="bg-[#fff9ee] border border-[#f2dfc4] rounded-2xl py-2.5 px-3">
+          <div class="text-[11px] font-bold text-[#9a6b56]">最高記録</div>
+          <div id="title-best-streak" class="font-num text-xl font-black text-[#8c3f6b] leading-snug">0問</div>
+          <div id="title-best-rank" class="text-[11px] font-extrabold text-[#b45309] truncate">いも</div>
+        </div>
+        <div class="bg-[#fff9ee] border border-[#f2dfc4] rounded-2xl py-2.5 px-3">
+          <div class="text-[11px] font-bold text-[#9a6b56]">通算正解</div>
+          <div id="title-total-correct" class="font-num text-xl font-black text-[#8c3f6b] leading-snug">0問</div>
+          <div class="text-[11px] font-bold text-[#9a6b56]">コツコツ育成中</div>
+        </div>
+      </div>
+
+      <!-- スタートボタン -->
+      <button id="btn-start-game" type="button" class="btn-3d btn-primary w-full rounded-2xl py-4 text-xl font-black tracking-wide flex items-center justify-center gap-2">
+        <span>🍠</span>
+        <span>勉強をはじめる</span>
+      </button>
+    </section>
+
+    <!-- ==================== 2. プレイ画面（上部ヘッダーなし） ==================== -->
+    <section id="screen-play" class="hidden flex-col gap-3">
+      <!-- 13分割 進化ドットゲージ（文字ラベルなし） -->
+      <div id="evo-gauge" class="grid grid-cols-13 gap-1 px-1" style="grid-template-columns: repeat(13, minmax(0, 1fr));"></div>
+
+      <!-- キャラステージ＆ステータス -->
+      <div id="play-stage-card" class="bg-white/92 backdrop-blur rounded-[26px] shadow-lg border-2 border-[#f2dcc4] px-4 pt-3 pb-3 relative overflow-hidden transition-colors duration-500">
+        <div class="flex items-center justify-between mb-1">
+          <div class="flex items-center gap-2">
+            <span id="play-level-badge" class="font-num text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#f7e7ef] text-[#8c3f6b]">Lv.0</span>
+            <span id="play-rank-name" class="text-base font-black text-[#5c2544]">いも</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold text-[#9a6b56]">連続</span>
+            <span id="play-streak" class="font-num text-lg font-black text-[#d97706]">0</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center my-0.5">
+          <div id="play-mascot" class="w-36 h-36 flex items-center justify-center"></div>
+        </div>
+
+        <!-- 制限時間バー -->
+        <div class="mt-1">
+          <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+            <span id="play-category-pill" class="hidden"></span>
+            <span id="play-timer-text" class="font-num text-sm text-[#5c2544]">10.0s</span>
+          </div>
+          <div class="w-full h-3 bg-[#f3e5d3] rounded-full overflow-hidden p-0.5">
+            <div id="play-timer-bar" class="h-full rounded-full bg-gradient-to-r from-[#22c55e] to-[#16a34a] transition-[width] duration-75" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 黒板クイズ問題エリア（右下2本バーなし） -->
+      <div class="chalkboard rounded-[22px] px-5 py-5 min-h-[118px] flex items-center justify-center text-center">
+        <p id="play-question-text" class="text-white text-[17px] leading-relaxed font-extrabold tracking-wide drop-shadow-sm">
+          問題を読み込み中...
+        </p>
+      </div>
+
+      <!-- 4択ボタン -->
+      <div id="play-choices" class="grid grid-cols-1 gap-2.5"></div>
+    </section>
+
+    <!-- ==================== 3. リザルト画面 ==================== -->
+    <section id="screen-result" class="hidden bg-white/95 backdrop-blur rounded-[28px] shadow-xl border-2 border-[#f2dcc4] p-5 text-center">
+      <div id="result-reason-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-[#fee2e2] text-[#b91c1c] mb-2">
+        ざんねん！不正解…
+      </div>
+
+      <h2 id="result-rank-title" class="text-2xl font-black text-[#5c2544] leading-tight">いも</h2>
+      <p id="result-rank-sub" class="text-xs font-bold text-[#9a6b56] mt-0.5">Lv.0 でフィニッシュ</p>
+
+      <!-- 到達キャラ -->
+      <div id="result-mascot" class="w-40 h-40 mx-auto my-2 flex items-center justify-center"></div>
+
+      <!-- 新規発見レアバッジ -->
+      <div id="result-new-rares" class="hidden mb-3 flex flex-wrap justify-center gap-1.5"></div>
+
+      <!-- 今回のスコア -->
+      <div class="grid grid-cols-3 gap-2 my-3">
+        <div class="bg-[#fff9ee] border border-[#f2dfc4] rounded-2xl py-2 px-1">
+          <div class="text-[10px] font-bold text-[#9a6b56]">連続正解</div>
+          <div id="result-streak" class="font-num text-lg font-black text-[#d97706]">0問</div>
+        </div>
+        <div class="bg-[#fff9ee] border border-[#f2dfc4] rounded-2xl py-2 px-1">
+          <div class="text-[10px] font-bold text-[#9a6b56]">到達レベル</div>
+          <div id="result-level" class="font-num text-lg font-black text-[#8c3f6b]">Lv.0</div>
+        </div>
+        <div class="bg-[#fff9ee] border border-[#f2dfc4] rounded-2xl py-2 px-1">
+          <div class="text-[10px] font-bold text-[#9a6b56]">歴代最高</div>
+          <div id="result-best" class="font-num text-lg font-black text-[#5c2544]">0問</div>
+        </div>
+      </div>
+
+      <!-- 不正解だった問題の振り返り＆解説 -->
+      <div id="result-review-box" class="bg-[#f8fafc] border border-[#e2e8f0] rounded-2xl p-3.5 text-left mb-4">
+        <div class="text-[11px] font-extrabold text-[#64748b] mb-1">📝 つまずいた問題</div>
+        <div id="result-review-q" class="text-sm font-extrabold text-[#1e293b] leading-snug mb-2"></div>
+        <div class="text-xs font-extrabold text-[#047857] bg-[#ecfdf5] border border-[#a7f3d0] rounded-xl px-2.5 py-1.5 mb-1.5">
+          正解：<span id="result-review-a"></span>
+        </div>
+        <p id="result-review-exp" class="text-xs font-medium text-[#475569] leading-relaxed"></p>
+      </div>
+
+      <!-- アクションボタン -->
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-retry" type="button" class="btn-3d btn-primary w-full rounded-2xl py-3.5 text-lg font-black flex items-center justify-center gap-2">
+          <span>🔥</span>
+          <span>もう一度挑戦</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-open-dex-result" type="button" class="btn-3d btn-secondary rounded-2xl py-3 text-sm font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1">
+            <span>📖</span>
+            <span>図鑑を見る</span>
+          </button>
+          <button id="btn-back-title" type="button" class="btn-3d btn-secondary rounded-2xl py-3 text-sm font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1">
+            <span>🏠</span>
+            <span>タイトルへ</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 4. いも図鑑モーダル ==================== -->
+  <div id="modal-dex" class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="bg-[#fff9ee] w-full max-w-md max-h-[90dvh] rounded-[28px] border-2 border-[#ebd2b4] shadow-2xl flex flex-col overflow-hidden">
+      <!-- 図鑑ヘッダー -->
+      <div class="bg-white px-5 py-3.5 border-b border-[#f0dcc3] flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-[#5c2544] flex items-center gap-1.5">
+            <span>📖</span>
+            <span>いも図鑑</span>
+            <span id="dex-progress-pill" class="font-num text-xs bg-[#fef3c7] text-[#b45309] px-2.5 py-0.5 rounded-full">0 / 25</span>
+          </h3>
+        </div>
+        <button id="btn-close-dex" type="button" class="w-9 h-9 rounded-full bg-[#f5e8dc] text-[#5c2544] font-black text-lg flex items-center justify-center active:scale-95">✕</button>
+      </div>
+
+      <!-- タブ切替 -->
+      <div class="px-4 pt-3 pb-2 bg-[#fff9ee]">
+        <div class="grid grid-cols-2 gap-2 bg-[#f3e4d0] p-1 rounded-2xl">
+          <button id="tab-dex-normal" type="button" class="py-2 rounded-xl text-sm font-black transition-all bg-white text-[#5c2544] shadow-sm">
+            通常進化 (13)
+          </button>
+          <button id="tab-dex-rare" type="button" class="py-2 rounded-xl text-sm font-black transition-all text-[#8c6b5a]">
+            レアいも (12)
+          </button>
+        </div>
+
+        <!-- レアタブ専用：ヒントON/OFFスイッチ -->
+        <div id="dex-hint-bar" class="hidden mt-2.5 flex items-center justify-between bg-white border border-[#eedbc4] rounded-xl px-3.5 py-2">
+          <span class="text-xs font-extrabold text-[#6b493c]">💡 未発見レアのヒントを表示</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="toggle-rare-hints" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-[#e5d5c3] rounded-full peer peer-checked:bg-[#f59e0b] after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- カードグリッド -->
+      <div id="dex-grid" class="flex-1 overflow-y-auto thin-scroll px-4 pb-5 pt-1 grid grid-cols-3 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. 図鑑キャラ詳細モーダル ==================== -->
+  <div id="modal-detail" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-[28px] border-2 border-[#ebd2b4] shadow-2xl p-5 text-center relative animate-pop">
+      <button id="btn-close-detail" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#f5e8dc] text-[#5c2544] font-black text-base flex items-center justify-center">✕</button>
+
+      <div id="detail-badge" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-[#f7e7ef] text-[#8c3f6b] mb-1">通常進化</div>
+      <h4 id="detail-name" class="text-2xl font-black text-[#5c2544]">???</h4>
+
+      <div id="detail-svg" class="w-48 h-48 mx-auto my-2 flex items-center justify-center rounded-2xl bg-[#fffaf0] border border-[#f3e3cc]"></div>
+
+      <div id="detail-condition" class="text-xs font-extrabold text-[#b45309] bg-[#fef3c7] rounded-xl px-3 py-2 mb-2.5"></div>
+      <p id="detail-desc" class="text-xs font-bold text-[#5c4038] leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- 分割スクリプト読み込み（順番重要） -->
+  <script src="svgs.js"></script>
+  <script src="questions.js"></script>
+  <script src="main.js"></script>
+  <script src="share.js"></script>
+</body>
+</html>
